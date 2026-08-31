@@ -1,0 +1,1205 @@
+<title>Dukaan Reply Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
+
+<style>
+  :root {
+    --paper:      #F1F3F6;
+    --surface:    #FFFFFF;
+    --surface-2:  #E9ECF1;
+    --ink:        #14161C;
+    --muted:      #5C6373;
+    --faint:      #878EA0;
+    --rule:       #DCE0E8;
+    --accent:     #1B3FA0;
+    --accent-ink: #FFFFFF;
+    --accent-soft:#E3E9F8;
+    --signal:     #B24A14;
+    --signal-soft:#FBEADF;
+    --good:       #16704F;
+
+    --fs-xs:   0.6875rem;
+    --fs-sm:   0.8125rem;
+    --fs-base: 0.9375rem;
+    --fs-lg:   1.0625rem;
+    --fs-xl:   1.3125rem;
+    --fs-2xl:  1.6875rem;
+
+    --sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    --urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(20, 22, 28, 0.05), 0 8px 20px -12px rgba(20, 22, 28, 0.18);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #0E1016;
+      --surface:    #171A22;
+      --surface-2:  #1F2430;
+      --ink:        #E7EAF1;
+      --muted:      #9BA3B6;
+      --faint:      #737C91;
+      --rule:       #2A2F3C;
+      --accent:     #8AA6F2;
+      --accent-ink: #0E1016;
+      --accent-soft:#1D2740;
+      --signal:     #E89257;
+      --signal-soft:#2E2118;
+      --good:       #5CC69C;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 20px -12px rgba(0, 0, 0, 0.7);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper:      #0E1016;
+    --surface:    #171A22;
+    --surface-2:  #1F2430;
+    --ink:        #E7EAF1;
+    --muted:      #9BA3B6;
+    --faint:      #737C91;
+    --rule:       #2A2F3C;
+    --accent:     #8AA6F2;
+    --accent-ink: #0E1016;
+    --accent-soft:#1D2740;
+    --signal:     #E89257;
+    --signal-soft:#2E2118;
+    --good:       #5CC69C;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 20px -12px rgba(0, 0, 0, 0.7);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: var(--fs-base);
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    padding-bottom: 5rem;
+  }
+
+  .wrap { max-width: 660px; margin: 0 auto; padding: 0 0.875rem; }
+
+  /* ---------- header ---------- */
+
+  header {
+    padding: 1.5rem 0 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: var(--fs-2xl);
+    font-weight: 700;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+  .brand p {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+    max-width: 34ch;
+  }
+  .brand .count {
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    color: var(--faint);
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------- controls ---------- */
+
+  .sticky {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--paper);
+    padding-top: 0.5rem;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s;
+  }
+  .sticky.stuck { border-bottom-color: var(--rule); }
+
+  .searchrow { display: flex; gap: 0.5rem; align-items: stretch; }
+
+  .search {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .search svg {
+    position: absolute;
+    left: 0.7rem;
+    width: 15px; height: 15px;
+    stroke: var(--faint);
+    fill: none;
+    stroke-width: 2;
+    pointer-events: none;
+  }
+  .search input {
+    width: 100%;
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 0.6rem 0.7rem 0.6rem 2.1rem;
+    appearance: none;
+  }
+  .search input::placeholder { color: var(--faint); }
+  .search input:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
+
+  .seg {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 2px;
+    gap: 2px;
+  }
+  .seg button {
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    border-radius: 7px;
+    padding: 0.3rem 0.5rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .seg button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .seg button.ur { font-family: var(--urdu); font-size: 0.8rem; text-transform: none; letter-spacing: 0; }
+
+  .chips {
+    display: flex;
+    gap: 0.375rem;
+    overflow-x: auto;
+    padding: 0.625rem 0.875rem 0.75rem;
+    margin: 0 -0.875rem;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 0.3rem 0.7rem;
+    cursor: pointer;
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---------- list ---------- */
+
+  .grouphead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 1.5rem 0 0.5rem;
+  }
+  .grouphead h2 {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .grouphead .n { font-family: var(--mono); font-size: var(--fs-xs); color: var(--faint); }
+
+  .list { display: flex; flex-direction: column; gap: 0.5rem; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .card.open { border-color: var(--accent); box-shadow: var(--shadow); }
+
+  .cardtop {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.6rem 0.625rem 0.6rem 0.75rem;
+  }
+  .cardmain {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  .cardmain:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .cardtitle {
+    font-weight: 600;
+    font-size: var(--fs-base);
+    letter-spacing: -0.006em;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .cardprev {
+    color: var(--muted);
+    font-size: var(--fs-sm);
+    margin-top: 0.1rem;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+  }
+  .card.open .cardprev { display: none; }
+
+  .slots {
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    color: var(--signal);
+    background: var(--signal-soft);
+    border-radius: 4px;
+    padding: 0.05rem 0.3rem;
+    flex: none;
+  }
+  .used {
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    color: var(--faint);
+    flex: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- buttons ---------- */
+
+  button.copy {
+    flex: none;
+    font-family: var(--sans);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--accent-ink);
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+    min-width: 4.5rem;
+  }
+  button.copy.done { background: var(--good); border-color: var(--good); color: var(--surface); }
+  button.copy.warn { background: var(--signal); border-color: var(--signal); }
+  button.copy:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  .ghost {
+    font-family: var(--sans);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 0.35rem 0.65rem;
+    cursor: pointer;
+  }
+  .ghost:hover { color: var(--ink); border-color: var(--faint); }
+  .ghost:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ghost.danger:hover { color: var(--signal); border-color: var(--signal); }
+
+  /* ---------- expanded body ---------- */
+
+  .body {
+    border-top: 1px dashed var(--rule);
+    padding: 0.875rem 0.75rem 0.875rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .msg {
+    background: var(--surface-2);
+    border-radius: 8px;
+    padding: 0.7rem 0.8rem;
+    font-size: var(--fs-base);
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+  .msg[dir="rtl"] {
+    font-family: var(--urdu);
+    line-height: 2.5;
+    font-size: 1rem;
+    text-align: right;
+    padding: 0.4rem 0.8rem 0.6rem;
+  }
+  .tok {
+    font-family: var(--mono);
+    font-size: 0.9em;
+    color: var(--signal);
+    background: var(--signal-soft);
+    border-radius: 3px;
+    padding: 0 0.2rem;
+  }
+
+  .fills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 0.5rem;
+  }
+  .fill { display: flex; flex-direction: column; gap: 0.2rem; }
+  .fill label {
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .fill input, .edit input, .edit select, .edit textarea {
+    font: inherit;
+    font-size: var(--fs-sm);
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 7px;
+    padding: 0.4rem 0.55rem;
+    width: 100%;
+    appearance: none;
+  }
+  .fill input:focus-visible, .edit input:focus-visible,
+  .edit select:focus-visible, .edit textarea:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent);
+  }
+
+  .bodyfoot { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+  .bodyfoot .note {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+    flex: 1;
+    min-width: 8rem;
+  }
+  .bodyfoot .note b { color: var(--signal); font-weight: 600; }
+
+  /* ---------- edit form ---------- */
+
+  .edit { display: flex; flex-direction: column; gap: 0.625rem; }
+  .edit .row { display: flex; gap: 0.5rem; }
+  .edit .row > * { flex: 1; }
+  .edit textarea { min-height: 4.5rem; resize: vertical; line-height: 1.5; }
+  .edit textarea.ur { font-family: var(--urdu); line-height: 2.3; direction: rtl; text-align: right; min-height: 6rem; }
+  .edit .lbl {
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .hint {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+  .hint code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--surface-2);
+    border-radius: 3px;
+    padding: 0.05rem 0.25rem;
+  }
+
+  /* ---------- save bar ---------- */
+
+  .savebar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 40;
+    background: var(--surface);
+    border-top: 1px solid var(--rule);
+    box-shadow: 0 -8px 24px -18px rgba(0,0,0,0.5);
+  }
+  .savebar .wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+  }
+  .savebar .msgline { flex: 1; font-size: var(--fs-sm); color: var(--muted); }
+  .savebar .msgline b { color: var(--ink); font-weight: 600; }
+
+  .empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 3rem 1rem;
+    font-size: var(--fs-sm);
+  }
+
+  footer {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    color: var(--faint);
+    font-size: var(--fs-sm);
+  }
+  footer p { margin: 0 0 0.4rem; }
+
+  @media (max-width: 430px) {
+    .searchrow { flex-wrap: wrap; }
+    .seg { width: 100%; justify-content: space-between; }
+    .seg button { flex: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+
+<script type="application/json" id="library">{"savedAt":0,"items":[
+{"id":"p1","cat":"price","title":"Price of an item","en":"Assalam-o-Alaikum! The price of {product} is Rs. {price}. It is in stock and can be dispatched today.","roman":"Assalam-o-Alaikum! {product} ki price Rs. {price} hai. Stock mein available hai, aaj hi dispatch ho sakta hai.","ur":"السلام علیکم! {product} کی قیمت {price} روپے ہے۔ اسٹاک میں موجود ہے اور آج ہی بھیجا جا سکتا ہے۔","tags":"price rate kitna kimat cost how much"},
+{"id":"p2","cat":"price","title":"Price is final","en":"Rs. {price} is our final price. It is already the lowest we can offer on {product}, but the quality is guaranteed.","roman":"Rs. {price} final price hai, {product} par is se kam nahi ho sakta. Lekin quality ki guarantee hai.","ur":"{price} روپے آخری قیمت ہے، {product} پر اس سے کم نہیں ہو سکتا۔ البتہ کوالٹی کی گارنٹی ہے۔","tags":"final fixed no bargain kam nahi last price"},
+{"id":"p3","cat":"price","title":"Offer a small discount","en":"Best I can do is Rs. {discount} instead of Rs. {price}. If you order today I will hold that price for you.","roman":"Aap ke liye Rs. {price} ki jagah Rs. {discount} kar deta hoon. Aaj order karain to yeh price hold kar leta hoon.","ur":"آپ کے لیے {price} روپے کی جگہ {discount} روپے کر دیتا ہوں۔ آج آرڈر کریں تو یہ قیمت رکھ لوں گا۔","tags":"discount bargain kam offer sasta"},
+{"id":"p4","cat":"price","title":"Bulk / wholesale rate","en":"For {qty} pieces or more the rate is Rs. {price} per piece. Tell me the quantity you need and I will confirm the total.","roman":"{qty} ya us se zyada pieces par rate Rs. {price} per piece hai. Quantity batayen, total confirm kar deta hoon.","ur":"{qty} یا اس سے زیادہ پیس پر ریٹ {price} روپے فی پیس ہے۔ مقدار بتائیں، میں ٹوٹل بتا دیتا ہوں۔","tags":"bulk wholesale thok quantity dozen carton"},
+{"id":"p5","cat":"price","title":"Yes, it is in stock","en":"Yes, {product} is available in stock right now. Shall I book it for you?","roman":"Ji haan, {product} abhi stock mein available hai. Book kar doon?","ur":"جی ہاں، {product} ابھی اسٹاک میں موجود ہے۔ بک کر دوں؟","tags":"stock available hai yes moujood"},
+{"id":"p6","cat":"price","title":"Out of stock, restocking","en":"{product} is out of stock at the moment. New stock arrives in about {days} days. Shall I message you as soon as it is in?","roman":"{product} filhal out of stock hai. Naya stock takreeban {days} din mein aa jayega. Aate hi message kar doon?","ur":"{product} فی الحال دستیاب نہیں ہے۔ نیا اسٹاک تقریباً {days} دن میں آ جائے گا۔ آتے ہی اطلاع کر دوں؟","tags":"out of stock khatam restock finished nahi hai"},
+{"id":"p7","cat":"price","title":"Colour / variant available","en":"{color} is available in {product}. Confirm your order and I will pack that one for you.","roman":"{product} mein {color} available hai. Order confirm karain, wohi pack kar deta hoon.","ur":"{product} میں {color} دستیاب ہے۔ آرڈر کنفرم کریں، وہی پیک کر دوں گا۔","tags":"colour color variant size design shade"},
+{"id":"p8","cat":"price","title":"Only a few left","en":"Only {qty} pieces of {product} are left at Rs. {price}. Once these are gone the price may go up.","roman":"{product} ke sirf {qty} pieces bachay hain Rs. {price} par. Yeh khatam hone ke baad price barh sakti hai.","ur":"{product} کے صرف {qty} پیس باقی ہیں {price} روپے پر۔ ختم ہونے کے بعد قیمت بڑھ سکتی ہے۔","tags":"last few limited stock urgency remaining"},
+{"id":"p9","cat":"price","title":"Price includes delivery","en":"Rs. {price} is the all-in price. Delivery is included, there is nothing extra to pay.","roman":"Rs. {price} mein delivery shamil hai, koi extra charges nahi.","ur":"{price} روپے میں ڈیلیوری شامل ہے، کوئی اضافی چارجز نہیں۔","tags":"free delivery included all in price"},
+{"id":"p10","cat":"price","title":"Delivery charged separately","en":"{product} is Rs. {price} and delivery is Rs. {fee}, so Rs. {total} in total.","roman":"{product} Rs. {price} ka hai aur delivery Rs. {fee}, total Rs. {total} banta hai.","ur":"{product} {price} روپے کا ہے اور ڈیلیوری {fee} روپے، کل {total} روپے بنتے ہیں۔","tags":"delivery charges extra total shipping cost"},
+{"id":"p11","cat":"price","title":"Ask which variant first","en":"Sure. Which size or colour of {product} do you need? The price differs a little by variant.","roman":"Zaroor. {product} ka kaunsa size ya colour chahiye? Variant ke hisab se price thori alag hoti hai.","ur":"ضرور۔ {product} کا کون سا سائز یا رنگ چاہیے؟ ویریئنٹ کے حساب سے قیمت تھوڑی مختلف ہوتی ہے۔","tags":"which variant size colour ask question"},
+{"id":"p12","cat":"price","title":"On sale right now","en":"Good timing. {product} is on sale at Rs. {discount}, down from Rs. {price}. The offer runs until {date}.","roman":"Timing acchi hai. {product} sale par Rs. {discount} ka hai, pehle Rs. {price} tha. Offer {date} tak hai.","ur":"اچھا وقت ہے۔ {product} سیل پر {discount} روپے کا ہے، پہلے {price} روپے تھا۔ آفر {date} تک ہے۔","tags":"sale offer discount deal promotion"},
+{"id":"d1","cat":"delivery","title":"Delivery time","en":"Delivery to {city} takes about {days} working days once the order is confirmed.","roman":"{city} tak delivery order confirm hone ke baad takreeban {days} working days leti hai.","ur":"{city} تک ڈیلیوری، آرڈر کنفرم ہونے کے بعد تقریباً {days} کام کے دن لیتی ہے۔","tags":"delivery time days kitne din shipping duration"},
+{"id":"d2","cat":"delivery","title":"Cash on delivery, yes","en":"Yes, cash on delivery is available. You pay the rider when the parcel reaches you.","roman":"Ji haan, cash on delivery available hai. Parcel milne par rider ko payment karni hai.","ur":"جی ہاں، کیش آن ڈیلیوری دستیاب ہے۔ پارسل ملنے پر رائیڈر کو ادائیگی کریں۔","tags":"cod cash on delivery payment"},
+{"id":"d3","cat":"delivery","title":"Advance payment needed","en":"For this item I take Rs. {amount} in advance and the rest on delivery. It covers the courier charges if the parcel is refused.","roman":"Is item par Rs. {amount} advance leta hoon aur baqi delivery par. Yeh courier charges cover karta hai agar parcel wapis aa jaye.","ur":"اس آئٹم پر {amount} روپے ایڈوانس لیتا ہوں اور باقی ڈیلیوری پر۔ یہ کورئیر چارجز کے لیے ہے اگر پارسل واپس آ جائے۔","tags":"advance payment cod refused partial jazzcash easypaisa"},
+{"id":"d4","cat":"delivery","title":"Which city are you in?","en":"Which city are you ordering from? I will confirm the delivery time and charges for you.","roman":"Aap kis city se order kar rahe hain? Delivery time aur charges confirm kar deta hoon.","ur":"آپ کس شہر سے آرڈر کر رہے ہیں؟ ڈیلیوری کا وقت اور چارجز بتا دیتا ہوں۔","tags":"city location shehar where address"},
+{"id":"d5","cat":"delivery","title":"Shop address / self pickup","en":"You are welcome to collect it yourself. The shop is at {address}, open {time}.","roman":"Aap khud bhi le sakte hain. Shop {address} par hai, {time} khuli hoti hai.","ur":"آپ خود بھی لے سکتے ہیں۔ دکان {address} پر ہے، {time} کھلی ہوتی ہے۔","tags":"shop address pickup self collect visit"},
+{"id":"d6","cat":"delivery","title":"Free delivery over an amount","en":"Delivery is free on orders above Rs. {amount}. Below that it is Rs. {fee}.","roman":"Rs. {amount} se upar ke orders par delivery free hai. Us se kam par Rs. {fee} lagte hain.","ur":"{amount} روپے سے زیادہ کے آرڈر پر ڈیلیوری مفت ہے۔ اس سے کم پر {fee} روپے لگتے ہیں۔","tags":"free delivery above minimum order charges"},
+{"id":"t1","cat":"trust","title":"It is 100% original","en":"{product} is 100% original with company packing. If it turns out otherwise, return it and I will refund you in full.","roman":"{product} 100% original hai, company packing ke saath. Agar aisa na ho to wapis kar dein, poori refund kar doonga.","ur":"{product} سو فیصد اصلی ہے، کمپنی پیکنگ کے ساتھ۔ اگر ایسا نہ ہو تو واپس کر دیں، پوری رقم واپس کر دوں گا۔","tags":"original asli genuine copy fake quality"},
+{"id":"t2","cat":"trust","title":"Warranty","en":"It comes with {warranty} warranty. Keep the receipt, claims are handled through us.","roman":"Is par {warranty} ki warranty hai. Receipt sambhal kar rakhein, claim hamare zariye hota hai.","ur":"اس پر {warranty} کی وارنٹی ہے۔ رسید سنبھال کر رکھیں، کلیم ہمارے ذریعے ہوتا ہے۔","tags":"warranty guarantee months claim"},
+{"id":"t3","cat":"trust","title":"Return and exchange policy","en":"You can return or exchange it within {days} days as long as it is unused and in its original packing.","roman":"{days} din ke andar wapsi ya exchange ho sakta hai, agar item istemal na kiya gaya ho aur original packing mein ho.","ur":"{days} دن کے اندر واپسی یا تبدیلی ہو سکتی ہے، بشرطیکہ آئٹم استعمال نہ ہوا ہو اور اصل پیکنگ میں ہو۔","tags":"return exchange refund policy wapsi"},
+{"id":"t4","cat":"trust","title":"Parcel arrived damaged","en":"I am sorry the parcel arrived damaged. Please send me photos of the item and the packing and I will arrange a replacement right away.","roman":"Muaafi chahta hoon ke parcel kharab pohncha. Item aur packing ki photos bhej dein, main foran replacement arrange karta hoon.","ur":"معذرت کہ پارسل خراب پہنچا۔ آئٹم اور پیکنگ کی تصاویر بھیج دیں، میں فوراً تبدیلی کا انتظام کرتا ہوں۔","tags":"damaged broken kharab replacement complaint"},
+{"id":"t5","cat":"trust","title":"Open the parcel before paying","en":"You may open and check the parcel in front of the rider before paying. If it is not what you ordered, do not accept it.","roman":"Payment se pehle rider ke samne parcel khol kar check kar sakte hain. Agar order ke mutabiq na ho to na lein.","ur":"ادائیگی سے پہلے رائیڈر کے سامنے پارسل کھول کر دیکھ سکتے ہیں۔ اگر آرڈر کے مطابق نہ ہو تو نہ لیں۔","tags":"open parcel check before paying rider inspection"},
+{"id":"o1","cat":"order","title":"Order confirmed","en":"Your order for {product} is confirmed at Rs. {price}. It will be dispatched within {days} days.","roman":"Aap ka {product} ka order Rs. {price} par confirm ho gaya hai. {days} din ke andar dispatch ho jayega.","ur":"آپ کا {product} کا آرڈر {price} روپے پر کنفرم ہو گیا ہے۔ {days} دن کے اندر بھیج دیا جائے گا۔","tags":"order confirmed booking done"},
+{"id":"o2","cat":"order","title":"Dispatched with tracking","en":"Your parcel has been dispatched. Tracking number: {tracking}. It should reach {city} in about {days} days.","roman":"Aap ka parcel dispatch ho gaya hai. Tracking number: {tracking}. {city} takreeban {days} din mein pohnch jayega.","ur":"آپ کا پارسل بھیج دیا گیا ہے۔ ٹریکنگ نمبر: {tracking}۔ {city} تقریباً {days} دن میں پہنچ جائے گا۔","tags":"dispatched tracking number courier shipped bhej diya"},
+{"id":"o3","cat":"order","title":"Sorry for the delay","en":"Apologies for the delay. The courier is running slow on the {city} route. Your parcel is on the way and should arrive within {days} days.","roman":"Der ke liye muaafi. Courier {city} route par slow chal raha hai. Aap ka parcel raste mein hai aur {days} din mein pohnch jayega.","ur":"تاخیر کی معذرت۔ کورئیر {city} روٹ پر سست چل رہا ہے۔ آپ کا پارسل راستے میں ہے اور {days} دن میں پہنچ جائے گا۔","tags":"delay late slow courier deri sorry"},
+{"id":"o4","cat":"order","title":"Ask for a review","en":"Thank you for your order. If you are happy with {product}, a 5-star review helps my shop a lot.","roman":"Order ka shukriya. Agar {product} pasand aaya ho to 5-star review meri shop ke liye bohat madadgar hoti hai.","ur":"آرڈر کا شکریہ۔ اگر {product} پسند آیا ہو تو پانچ ستارہ ریویو میری دکان کے لیے بہت مددگار ہوتا ہے۔","tags":"review rating 5 star feedback"},
+{"id":"o5","cat":"order","title":"Payment received","en":"Payment of Rs. {amount} received, thank you. I am packing your order now.","roman":"Rs. {amount} ki payment mil gayi hai, shukriya. Order abhi pack kar raha hoon.","ur":"{amount} روپے کی ادائیگی موصول ہو گئی، شکریہ۔ آرڈر ابھی پیک کر رہا ہوں۔","tags":"payment received paid confirmation"},
+{"id":"o6","cat":"order","title":"Ask for the order number","en":"Sure, I will check that for you. Could you send me your order number?","roman":"Zaroor, main check kar deta hoon. Aap apna order number bhej dein?","ur":"ضرور، میں دیکھ لیتا ہوں۔ آپ اپنا آرڈر نمبر بھیج دیں؟","tags":"order number check status enquiry"},
+{"id":"b1","cat":"basics","title":"Greeting","en":"Assalam-o-Alaikum! Thank you for getting in touch. How can I help you?","roman":"Assalam-o-Alaikum! Rabta karne ka shukriya. Main aap ki kya madad kar sakta hoon?","ur":"السلام علیکم! رابطہ کرنے کا شکریہ۔ میں آپ کی کیا مدد کر سکتا ہوں؟","tags":"hello hi salam greeting welcome start"},
+{"id":"b2","cat":"basics","title":"Busy, will reply shortly","en":"Thank you for your message. I am with a customer right now and will reply within {time}.","roman":"Message ka shukriya. Abhi ek customer ke saath hoon, {time} mein reply karta hoon.","ur":"پیغام کا شکریہ۔ ابھی ایک گاہک کے ساتھ ہوں، {time} میں جواب دیتا ہوں۔","tags":"busy later reply wait shortly"},
+{"id":"b3","cat":"basics","title":"Details needed to confirm","en":"To confirm your order I need three things: your full name, complete address with city, and phone number.","roman":"Order confirm karne ke liye teen cheezain chahiye: poora naam, mukammal address with city, aur phone number.","ur":"آرڈر کنفرم کرنے کے لیے تین چیزیں درکار ہیں: پورا نام، مکمل پتہ بمع شہر، اور فون نمبر۔","tags":"name address phone number details confirm"},
+{"id":"b4","cat":"basics","title":"Closing thanks","en":"Thank you for shopping with us, {name}. Message me any time if you need anything.","roman":"Hamare saath shopping ka shukriya, {name}. Kisi bhi cheez ki zaroorat ho to message kar dein.","ur":"ہمارے ساتھ خریداری کا شکریہ، {name}۔ کسی بھی چیز کی ضرورت ہو تو پیغام کر دیں۔","tags":"thanks thank you closing bye shukriya"}
+]}</script>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>Dukaan Reply Kit</h1>
+      <p>Your standard answers, ready to fill in and paste into Daraz, Facebook or OLX.</p>
+      <span class="count" id="libcount"></span>
+    </div>
+  </header>
+</div>
+
+<div class="sticky" id="sticky">
+  <div class="wrap">
+    <div class="searchrow">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+        <input id="q" type="search" placeholder="Search replies — price, COD, warranty…" autocomplete="off" aria-label="Search replies">
+      </div>
+      <div class="seg" role="group" aria-label="Reply language">
+        <button type="button" data-lang="roman" aria-pressed="false">Roman</button>
+        <button type="button" data-lang="en" aria-pressed="false">Eng</button>
+        <button type="button" data-lang="ur" class="ur" aria-pressed="false">اردو</button>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <main id="list" class="list" aria-live="polite"></main>
+
+  <footer>
+    <p id="syncnote"></p>
+    <p>Placeholders like <code style="font-family:var(--mono)">{price}</code> become input boxes when you open a reply.</p>
+  </footer>
+</div>
+
+<div class="savebar" id="savebar" hidden>
+  <div class="wrap">
+    <span class="msgline" id="saveline"></span>
+    <button type="button" class="ghost" id="discard">Discard</button>
+    <button type="button" class="copy" id="save">Save library</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var CATS = [
+    { id: "all",      label: "All" },
+    { id: "price",    label: "Price & stock" },
+    { id: "delivery", label: "Delivery & COD" },
+    { id: "trust",    label: "Original & returns" },
+    { id: "order",    label: "Orders & follow-up" },
+    { id: "basics",   label: "Openers & closers" }
+  ];
+
+  var SLOT_LABELS = {
+    product: "Product", price: "Price (Rs.)", discount: "Offer price (Rs.)",
+    amount: "Amount (Rs.)", total: "Total (Rs.)", fee: "Delivery charges (Rs.)",
+    days: "Days", qty: "Quantity", color: "Colour / variant", city: "City",
+    date: "Date", tracking: "Tracking number", name: "Customer name",
+    warranty: "Warranty period", address: "Shop address", time: "Time"
+  };
+
+  // Values worth remembering between replies. Prices and product names change
+  // every conversation, so those always start blank rather than risk quoting
+  // the last customer's figure.
+  var STICKY_SLOTS = ["city", "days", "fee", "warranty", "address", "time"];
+
+  var LANGS = { roman: "Roman Urdu", en: "English", ur: "Urdu" };
+  var SLOT_RE = /\{([a-z_]+)\}/g;
+
+  var KEY_COUNTS = "drk.counts";
+  var KEY_SLOTS = "drk.slots";
+  var KEY_LANG = "drk.lang";
+  var KEY_DRAFT = "drk.draft";
+
+  var pristine = null;   // document source captured before any rendering
+  var lib = { savedAt: 0, items: [] };
+  var counts = {};
+  var slotMem = {};
+  var lang = "roman";
+  var cat = "all";
+  var query = "";
+  var openId = null;
+  var editId = null;      // id being edited, or "new"
+  var dirty = false;
+  var artifactApi = undefined;  // undefined = still resolving, null = unavailable
+
+  var el = {};
+
+  /* ---------- storage helpers (never throw) ---------- */
+
+  function load(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
+  }
+
+  function store(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* private mode */ }
+  }
+
+  function drop(key) {
+    try { localStorage.removeItem(key); } catch (e) { /* private mode */ }
+  }
+
+  /* ---------- text helpers ---------- */
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function textOf(item) {
+    return item[lang] || item.en || item.roman || "";
+  }
+
+  function slotsIn(text) {
+    var out = [], seen = {}, m;
+    SLOT_RE.lastIndex = 0;
+    while ((m = SLOT_RE.exec(text)) !== null) {
+      if (!seen[m[1]]) { seen[m[1]] = true; out.push(m[1]); }
+    }
+    return out;
+  }
+
+  function slotLabel(key) {
+    return SLOT_LABELS[key] || key.replace(/_/g, " ");
+  }
+
+  // Compose the final message. Unfilled slots stay visible as {token} so a
+  // half-filled reply can never be pasted looking finished.
+  function compose(text, values) {
+    return text.replace(SLOT_RE, function (whole, key) {
+      var v = values[key];
+      return (v !== undefined && String(v).trim() !== "") ? v : whole;
+    });
+  }
+
+  function markup(text, values) {
+    return esc(text).replace(/\{([a-z_]+)\}/g, function (whole, key) {
+      var v = values[key];
+      if (v !== undefined && String(v).trim() !== "") return esc(v);
+      return '<span class="tok">' + esc(whole) + "</span>";
+    });
+  }
+
+  function blanksLeft(item) {
+    var values = valuesFor(item.id);
+    return slotsIn(textOf(item)).filter(function (k) {
+      return !values[k] || String(values[k]).trim() === "";
+    }).length;
+  }
+
+  /* ---------- per-card slot values ---------- */
+
+  var liveValues = {};   // id -> { slot: value }, this session only
+
+  function valuesFor(id) {
+    if (!liveValues[id]) {
+      var seed = {};
+      STICKY_SLOTS.forEach(function (k) {
+        if (slotMem[k]) seed[k] = slotMem[k];
+      });
+      liveValues[id] = seed;
+    }
+    return liveValues[id];
+  }
+
+  /* ---------- clipboard ---------- */
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+
+  // Clipboard API is often blocked inside an iframe; this path usually is not.
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      ok ? resolve() : reject(new Error("copy blocked"));
+    });
+  }
+
+  /* ---------- rendering ---------- */
+
+  function visibleItems() {
+    var q = query.trim().toLowerCase();
+    return lib.items.filter(function (it) {
+      if (cat !== "all" && it.cat !== cat) return false;
+      if (!q) return true;
+      var hay = (it.title + " " + it.en + " " + it.roman + " " + it.ur + " " + (it.tags || ""));
+      return hay.toLowerCase().indexOf(q) !== -1;
+    });
+  }
+
+  function renderChips() {
+    el.chips.innerHTML = CATS.map(function (c) {
+      var n = c.id === "all" ? lib.items.length
+        : lib.items.filter(function (i) { return i.cat === c.id; }).length;
+      if (!n) return "";
+      return '<button type="button" class="chip" data-cat="' + c.id + '" aria-pressed="' +
+        (cat === c.id) + '">' + esc(c.label) + "</button>";
+    }).join("");
+  }
+
+  function cardHTML(it) {
+    var open = openId === it.id;
+    var editing = editId === it.id;
+    var values = valuesFor(it.id);
+    var text = textOf(it);
+    var slots = slotsIn(text);
+    var used = counts[it.id] || 0;
+    var blanks = open ? slots.filter(function (k) {
+      return !values[k] || String(values[k]).trim() === "";
+    }).length : 0;
+
+    var h = '<article class="card' + (open ? " open" : "") + '" data-id="' + it.id + '">';
+
+    h += '<div class="cardtop">';
+    h += '<button type="button" class="cardmain" data-act="toggle" aria-expanded="' + open + '">';
+    h += '<span class="cardtitle">' + esc(it.title);
+    if (slots.length) h += '<span class="slots">' + slots.length + " to fill</span>";
+    if (used) h += '<span class="used">' + used + "&times;</span>";
+    h += "</span>";
+    h += '<span class="cardprev"' + (lang === "ur" ? ' dir="rtl"' : "") + ">" + esc(text.replace(SLOT_RE, "$1")) + "</span>";
+    h += "</button>";
+    h += '<button type="button" class="copy" data-act="copy">Copy</button>';
+    h += "</div>";
+
+    if (open && editing) {
+      h += editHTML(it);
+    } else if (open) {
+      h += '<div class="body">';
+      h += '<div class="msg"' + (lang === "ur" ? ' dir="rtl"' : "") + ">" + markup(text, values) + "</div>";
+
+      if (slots.length) {
+        h += '<div class="fills">';
+        slots.forEach(function (k) {
+          h += '<div class="fill"><label for="f-' + it.id + "-" + k + '">' + esc(slotLabel(k)) + "</label>";
+          h += '<input id="f-' + it.id + "-" + k + '" data-slot="' + k + '" value="' +
+            esc(values[k] || "") + '" autocomplete="off" inputmode="' +
+            (/price|amount|total|fee|days|qty|discount/.test(k) ? "numeric" : "text") + '"></div>';
+        });
+        h += "</div>";
+      }
+
+      h += '<div class="bodyfoot">';
+      h += '<span class="note">' + (blanks
+        ? "<b>" + blanks + " blank" + (blanks > 1 ? "s" : "") + "</b> still to fill in."
+        : "Ready to paste.") + "</span>";
+      h += '<button type="button" class="ghost" data-act="edit">Edit</button>';
+      h += '<button type="button" class="ghost danger" data-act="delete">Delete</button>';
+      h += '<button type="button" class="copy' + (blanks ? " warn" : "") + '" data-act="copy">' +
+        (blanks ? "Copy anyway" : "Copy") + "</button>";
+      h += "</div></div>";
+    }
+
+    h += "</article>";
+    return h;
+  }
+
+  function editHTML(it) {
+    var isNew = it.id === "new";
+    var h = '<div class="body"><div class="edit">';
+    h += '<div><span class="lbl">Title</span><input data-edit="title" value="' + esc(it.title) + '" placeholder="What is this reply for?"></div>';
+
+    h += '<div><span class="lbl">Category</span><select data-edit="cat">';
+    CATS.filter(function (c) { return c.id !== "all"; }).forEach(function (c) {
+      h += '<option value="' + c.id + '"' + (it.cat === c.id ? " selected" : "") + ">" + esc(c.label) + "</option>";
+    });
+    h += "</select></div>";
+
+    h += '<div><span class="lbl">Search keywords</span><input data-edit="tags" value="' +
+      esc(it.tags || "") + '" placeholder="cod, advance, easypaisa — words you would search for"></div>';
+
+    ["roman", "en", "ur"].forEach(function (k) {
+      h += '<div><span class="lbl">' + LANGS[k] + "</span>";
+      h += '<textarea data-edit="' + k + '" class="' + (k === "ur" ? "ur" : "") + '" placeholder="' +
+        (k === "ur" ? "اردو میں جواب لکھیں" : "Write the reply") + '">' + esc(it[k] || "") + "</textarea></div>";
+    });
+
+    h += '<p class="hint">Put a blank in curly brackets to make it a fill-in box: <code>{price}</code>, <code>{product}</code>, <code>{days}</code>, <code>{city}</code>.</p>';
+    h += '<div class="bodyfoot"><span class="note"></span>';
+    h += '<button type="button" class="ghost" data-act="cancel">Cancel</button>';
+    h += '<button type="button" class="copy" data-act="save-item">' + (isNew ? "Add reply" : "Done") + "</button>";
+    h += "</div></div></div>";
+    return h;
+  }
+
+  function render() {
+    var items = visibleItems();
+    var html = "";
+
+    if (editId === "new") {
+      html += '<div class="grouphead"><h2>New reply</h2></div>';
+      html += cardHTML(newDraft);
+    }
+
+    var showTop = !query.trim() && cat === "all" && editId !== "new";
+    var topIds = {};
+    if (showTop) {
+      var top = lib.items.filter(function (i) { return counts[i.id]; })
+        .sort(function (a, b) { return counts[b.id] - counts[a.id]; })
+        .slice(0, 5);
+      if (top.length) {
+        html += '<div class="grouphead"><h2>Most used</h2><span class="n">' + top.length + "</span></div>";
+        html += '<div class="list">' + top.map(function (i) { topIds[i.id] = 1; return cardHTML(i); }).join("") + "</div>";
+      }
+    }
+
+    CATS.filter(function (c) { return c.id !== "all"; }).forEach(function (c) {
+      var group = items.filter(function (i) { return i.cat === c.id && !topIds[i.id]; });
+      if (!group.length) return;
+      html += '<div class="grouphead"><h2>' + esc(c.label) + '</h2><span class="n">' + group.length + "</span></div>";
+      html += '<div class="list">' + group.map(cardHTML).join("") + "</div>";
+    });
+
+    if (!items.length && editId !== "new") {
+      html += '<p class="empty">No reply matches “' + esc(query) + '”.<br>Try a shorter word, or add a new reply below.</p>';
+    }
+
+    html += '<div class="grouphead"><h2>Library</h2></div>';
+    html += '<button type="button" class="ghost" id="addnew" style="align-self:flex-start">+ New reply</button>';
+
+    el.list.innerHTML = html;
+    el.libcount.textContent = lib.items.length + " replies · " + LANGS[lang];
+    renderChips();
+    renderSaveBar();
+  }
+
+  function renderSaveBar() {
+    el.savebar.hidden = !dirty;
+    if (dirty) {
+      el.saveline.innerHTML = "<b>Unsaved changes.</b> Save to keep them on every device.";
+    }
+  }
+
+  /* ---------- new-reply draft ---------- */
+
+  var newDraft = null;
+
+  function startNew() {
+    newDraft = { id: "new", cat: cat === "all" ? "price" : cat, title: "", tags: "", en: "", roman: "", ur: "" };
+    editId = "new";
+    openId = "new";
+    render();
+    var input = el.list.querySelector('[data-edit="title"]');
+    if (input) input.focus();
+  }
+
+  /* ---------- mutations ---------- */
+
+  function markDirty() {
+    dirty = true;
+    store(KEY_DRAFT, lib);
+    renderSaveBar();
+  }
+
+  function readEditForm(card) {
+    var out = {};
+    card.querySelectorAll("[data-edit]").forEach(function (node) {
+      out[node.getAttribute("data-edit")] = node.value.trim();
+    });
+    return out;
+  }
+
+  function saveItem(card, id) {
+    var vals = readEditForm(card);
+    if (!vals.title) { card.querySelector('[data-edit="title"]').focus(); return; }
+    if (!vals.roman && !vals.en && !vals.ur) { card.querySelector('[data-edit="roman"]').focus(); return; }
+
+    if (id === "new") {
+      var fresh = {
+        id: "u" + Date.now().toString(36),
+        cat: vals.cat, title: vals.title, tags: vals.tags,
+        en: vals.en, roman: vals.roman, ur: vals.ur
+      };
+      lib.items.push(fresh);
+      openId = fresh.id;
+      newDraft = null;
+    } else {
+      var it = lib.items.filter(function (i) { return i.id === id; })[0];
+      if (it) {
+        it.title = vals.title; it.cat = vals.cat; it.tags = vals.tags;
+        it.en = vals.en; it.roman = vals.roman; it.ur = vals.ur;
+      }
+    }
+    editId = null;
+    markDirty();
+    render();
+  }
+
+  function deleteItem(id) {
+    var it = lib.items.filter(function (i) { return i.id === id; })[0];
+    if (!it) return;
+    if (!window.confirm("Delete “" + it.title + "” from the library?")) return;
+    lib.items = lib.items.filter(function (i) { return i.id !== id; });
+    if (openId === id) openId = null;
+    markDirty();
+    render();
+  }
+
+  /* ---------- copy flow ---------- */
+
+  function flash(btn, label, cls) {
+    var original = btn.textContent;
+    var had = btn.className;
+    btn.textContent = label;
+    btn.className = "copy " + (cls || "done");
+    setTimeout(function () {
+      if (!btn.isConnected) return;
+      btn.textContent = original;
+      btn.className = had;
+    }, 1600);
+  }
+
+  function doCopy(id, btn) {
+    var it = lib.items.filter(function (i) { return i.id === id; })[0];
+    if (!it) return;
+    var text = compose(textOf(it), valuesFor(id));
+
+    copyText(text).then(function () {
+      counts[id] = (counts[id] || 0) + 1;
+      store(KEY_COUNTS, counts);
+      flash(btn, "Copied ✓", "done");
+      var badge = el.list.querySelector('.card[data-id="' + id + '"] .used');
+      if (badge) badge.innerHTML = counts[id] + "&times;";
+    }).catch(function () {
+      // Last resort: put the text on screen and select it so a long-press works.
+      var card = el.list.querySelector('.card[data-id="' + id + '"]');
+      var msg = card && card.querySelector(".msg");
+      if (msg) {
+        var range = document.createRange();
+        range.selectNodeContents(msg);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+      flash(btn, "Select & copy", "warn");
+    });
+  }
+
+  /* ---------- publishing ---------- */
+
+  function buildDocument() {
+    var payload = JSON.stringify({ savedAt: Date.now(), items: lib.items }).replace(/</g, "\\u003c");
+    return pristine.replace(
+      /(<script type="application\/json" id="library">)[\s\S]*?(<\/script>)/,
+      function (whole, head, tail) { return head + payload + tail; }
+    );
+  }
+
+  function saveLibrary() {
+    if (!pristine) return;
+    var btn = el.save;
+    btn.disabled = true;
+    btn.textContent = "Saving…";
+
+    Promise.resolve(artifactApi === undefined ? resolveArtifact() : artifactApi)
+      .then(function (api) {
+        if (!api) throw new Error("unavailable");
+        return api.publish(buildDocument());
+      })
+      .then(function () {
+        dirty = false;
+        drop(KEY_DRAFT);
+        btn.disabled = false;
+        btn.textContent = "Save library";
+        renderSaveBar();
+        // Every open view reloads to the new version, this one included.
+      })
+      .catch(function (err) {
+        btn.disabled = false;
+        btn.textContent = "Save library";
+        var why = (err && err.code === "conflict")
+          ? "Someone saved a newer version. Reload the page and redo this change."
+          : "Could not sync. Your changes are safe on this device.";
+        el.saveline.innerHTML = "<b>" + esc(why) + "</b>";
+      });
+  }
+
+  function resolveArtifact() {
+    if (typeof window.claude === "undefined" || !window.claude.use) {
+      artifactApi = null;
+      return Promise.resolve(null);
+    }
+    return window.claude.use("artifact").then(function (api) {
+      artifactApi = api || null;
+      return artifactApi;
+    }).catch(function () {
+      artifactApi = null;
+      return null;
+    });
+  }
+
+  /* ---------- events ---------- */
+
+  function onListClick(ev) {
+    if (ev.target.id === "addnew") { startNew(); return; }
+
+    var actionNode = ev.target.closest("[data-act]");
+    if (!actionNode) return;
+    var card = actionNode.closest(".card");
+    if (!card) return;
+    var id = card.getAttribute("data-id");
+    var act = actionNode.getAttribute("data-act");
+
+    if (act === "toggle") {
+      if (editId && editId !== id) editId = null;
+      openId = openId === id ? null : id;
+      if (openId !== "new" && newDraft) { newDraft = null; if (editId === "new") editId = null; }
+      render();
+    } else if (act === "copy") {
+      doCopy(id, actionNode);
+    } else if (act === "edit") {
+      editId = id; openId = id; render();
+    } else if (act === "delete") {
+      deleteItem(id);
+    } else if (act === "cancel") {
+      if (id === "new") { newDraft = null; openId = null; }
+      editId = null;
+      render();
+    } else if (act === "save-item") {
+      saveItem(card, id);
+    }
+  }
+
+  function onListInput(ev) {
+    var node = ev.target;
+    var slot = node.getAttribute && node.getAttribute("data-slot");
+    if (!slot) return;
+    var card = node.closest(".card");
+    var id = card.getAttribute("data-id");
+    var values = valuesFor(id);
+    values[slot] = node.value;
+
+    if (STICKY_SLOTS.indexOf(slot) !== -1) {
+      slotMem[slot] = node.value;
+      store(KEY_SLOTS, slotMem);
+    }
+
+    var it = lib.items.filter(function (i) { return i.id === id; })[0];
+    if (!it) return;
+
+    // Repaint just this card's preview and footer, so the caret stays put.
+    var msg = card.querySelector(".msg");
+    if (msg) msg.innerHTML = markup(textOf(it), values);
+
+    var blanks = blanksLeft(it);
+    var note = card.querySelector(".bodyfoot .note");
+    if (note) {
+      note.innerHTML = blanks
+        ? "<b>" + blanks + " blank" + (blanks > 1 ? "s" : "") + "</b> still to fill in."
+        : "Ready to paste.";
+    }
+    var btn = card.querySelector('.bodyfoot [data-act="copy"]');
+    if (btn) {
+      btn.textContent = blanks ? "Copy anyway" : "Copy";
+      btn.className = "copy" + (blanks ? " warn" : "");
+    }
+  }
+
+  function bind() {
+    el.list.addEventListener("click", onListClick);
+    el.list.addEventListener("input", onListInput);
+
+    el.q.addEventListener("input", function () {
+      query = el.q.value;
+      openId = null;
+      render();
+    });
+
+    el.chips.addEventListener("click", function (ev) {
+      var chip = ev.target.closest(".chip");
+      if (!chip) return;
+      cat = chip.getAttribute("data-cat");
+      openId = null;
+      render();
+    });
+
+    document.querySelectorAll(".seg [data-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        lang = btn.getAttribute("data-lang");
+        store(KEY_LANG, lang);
+        syncLangButtons();
+        render();
+      });
+    });
+
+    el.save.addEventListener("click", saveLibrary);
+    el.discard.addEventListener("click", function () {
+      if (!window.confirm("Discard the unsaved changes on this device?")) return;
+      drop(KEY_DRAFT);
+      location.reload();
+    });
+
+    window.addEventListener("scroll", function () {
+      el.sticky.classList.toggle("stuck", window.scrollY > 8);
+    }, { passive: true });
+
+    window.addEventListener("beforeunload", function (ev) {
+      if (!dirty) return;
+      ev.preventDefault();
+      ev.returnValue = "";
+    });
+  }
+
+  function syncLangButtons() {
+    document.querySelectorAll(".seg [data-lang]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lang") === lang));
+    });
+  }
+
+  /* ---------- boot ---------- */
+
+  function boot() {
+    // Capture the untouched source before anything renders into the page.
+    pristine = "<!doctype html>\n<html" +
+      (document.documentElement.getAttribute("lang") ? ' lang="' + document.documentElement.getAttribute("lang") + '"' : "") +
+      ">" + document.documentElement.innerHTML + "</html>";
+
+    el.list = document.getElementById("list");
+    el.chips = document.getElementById("chips");
+    el.q = document.getElementById("q");
+    el.sticky = document.getElementById("sticky");
+    el.libcount = document.getElementById("libcount");
+    el.savebar = document.getElementById("savebar");
+    el.saveline = document.getElementById("saveline");
+    el.save = document.getElementById("save");
+    el.discard = document.getElementById("discard");
+
+    var published = { savedAt: 0, items: [] };
+    try {
+      published = JSON.parse(document.getElementById("library").textContent);
+    } catch (e) { /* fall through to an empty library */ }
+
+    lib = { savedAt: published.savedAt || 0, items: (published.items || []).slice() };
+
+    // A local draft only wins if it is newer than what was published.
+    var draft = load(KEY_DRAFT, null);
+    if (draft && draft.items && (draft.savedAt || 0) >= (lib.savedAt || 0) &&
+        JSON.stringify(draft.items) !== JSON.stringify(lib.items)) {
+      lib.items = draft.items;
+      dirty = true;
+    } else if (draft) {
+      drop(KEY_DRAFT);
+    }
+
+    counts = load(KEY_COUNTS, {});
+    slotMem = load(KEY_SLOTS, {});
+    lang = load(KEY_LANG, "roman");
+    if (!LANGS[lang]) lang = "roman";
+
+    syncLangButtons();
+    bind();
+    render();
+
+    resolveArtifact().then(function (api) {
+      var note = document.getElementById("syncnote");
+      note.textContent = api
+        ? "Edits you save here sync to every device that opens this link."
+        : "Edits are kept on this device only — this view cannot save to the shared library.";
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
